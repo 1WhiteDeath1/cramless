@@ -17,6 +17,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -122,7 +123,10 @@ final class ImportView implements Shell.View {
         body.setPadding(new Insets(28));
         HBox foot = new HBox(8);
         foot.getStyleClass().add("panel-foot");
-        foot.setStyle("-fx-padding: 14 28 14 28; -fx-background-radius: 0 0 8 8;");
+        JavaStyling.override(foot, (style, palette) -> {
+            style.padding = new Insets(14, 28, 14, 28);
+            style.backgroundRadii = new CornerRadii(0, 0, 8, 8, false);
+        });
         if (step > 0) foot.getChildren().add(Ui.btn("Back", () -> { saveRows(); step--; error = null; confirmReplace = false; shell.refresh(); }));
         foot.getChildren().add(Ui.grow());
         if (step < 3) {
@@ -137,7 +141,10 @@ final class ImportView implements Shell.View {
         }
         HBox headStrip = new HBox(Ui.label(titles[step], "h3"));
         headStrip.getStyleClass().add("panel-head");
-        headStrip.setStyle("-fx-padding: 16 28 16 28; -fx-background-radius: 8 8 0 0;");
+        JavaStyling.override(headStrip, (style, palette) -> {
+            style.padding = new Insets(16, 28, 16, 28);
+            style.backgroundRadii = new CornerRadii(8, 8, 0, 0, false);
+        });
         return Ui.card(headStrip, body, foot);
     }
 

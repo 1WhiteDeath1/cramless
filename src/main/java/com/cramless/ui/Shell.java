@@ -120,7 +120,7 @@ final class Shell extends BorderPane {
             PREFS.putBoolean("sidebarCollapsed", collapsed);
             setLeft(sidebarPane());
         }, "quiet");
-        toggle.setStyle("-fx-min-width: 32; -fx-min-height: 32; -fx-pref-width: 32; -fx-pref-height: 32;");
+        toggle.getStyleClass().add("compact-icon");
         Node head;
         if (open) {
             HBox brand = Ui.row(10, Ui.logo(30), Ui.wordmark(16));
@@ -178,7 +178,7 @@ final class Shell extends BorderPane {
         avatar.setMinSize(32, 32);
         avatar.setMaxSize(32, 32);
         Button out = Ui.iconBtn("logout", "Sign out", onSignOut, "quiet");
-        out.setStyle("-fx-min-width: 32; -fx-min-height: 32; -fx-pref-width: 32; -fx-pref-height: 32;");
+        out.getStyleClass().add("compact-icon");
         Node user;
         if (open) {
             VBox who = new VBox(1, Ui.label(name, "t1"), Ui.label(ctx.student.getStudentId(), "t2"));
@@ -242,7 +242,7 @@ final class Shell extends BorderPane {
         if (!open) {
             b.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
             b.setAlignment(Pos.CENTER);
-            b.setStyle("-fx-padding: 0;");
+            b.getStyleClass().add("compact-nav");
             Tooltip.install(b, new Tooltip(label));
         }
         return b;

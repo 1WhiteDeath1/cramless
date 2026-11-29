@@ -25,6 +25,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polyline;
 import javafx.scene.shape.SVGPath;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 
 /**
@@ -71,8 +73,14 @@ final class GraphsView implements Shell.View {
             boolean on = chosen.contains(c.getName());
             Button b = new Button(c.getName(), marker(i, Ui.courseColor(ctx.student, c), 0.9));
             b.getStyleClass().addAll("btn", "sm");
-            if (!on) b.setStyle("-fx-text-fill: c-ink3; -fx-border-style: segments(4, 3);");
-            else b.setStyle("-fx-border-color: c-ink2;");
+            JavaStyling.override(b, (style, palette) -> {
+                if (on) {
+                    style.borderColors = new Color[] {palette.ink2()};
+                } else {
+                    style.textFill = palette.ink3();
+                    style.borderStyle = JavaStyling.dashed(4, 3);
+                }
+            });
             b.setOnAction(e -> {
                 if (!chosen.remove(c.getName())) chosen.add(c.getName());
                 pointText = null;
@@ -212,7 +220,7 @@ final class GraphsView implements Shell.View {
             if (!pts.isEmpty()) {
                 Text label = new Text(shortName(s.course().getName()));
                 label.setFill(Color.web(color));
-                label.setStyle("-fx-font-size: 12px; -fx-font-weight: 600;");
+                label.setFont(Font.font("Lexend", FontWeight.SEMI_BOLD, 12));
                 label.setX(lastX + 10);
                 label.setY(lastY + 4);
                 p.getChildren().add(label);
@@ -239,7 +247,7 @@ final class GraphsView implements Shell.View {
         SVGPath m = new SVGPath();
         m.setContent(SHAPES[index % SHAPES.length]);
         m.setFill(Color.web(color));
-        m.setStroke(Color.web(Theme.surface()));
+        m.setStroke(Theme.palette().surface());
         m.setStrokeWidth(1.5);
         m.setScaleX(scale);
         m.setScaleY(scale);

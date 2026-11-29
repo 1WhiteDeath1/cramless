@@ -11,9 +11,11 @@ import java.util.List;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 
 /** UC-10 Track Study Pace (viewStudyPace, selectCourse). Status in words as well as colour. */
 final class PaceView implements Shell.View {
@@ -75,12 +77,19 @@ final class PaceView implements Shell.View {
         HBox bar = Ui.bar(total, done, isBehind ? "bad" : "ok");
         if (!isBehind) {
             String color = Ui.courseColor(ctx.student, c);
-            for (int i = 0; i < done && i < total; i++) bar.getChildren().get(i).setStyle("-fx-background-color: " + color + ";");
+            for (int i = 0; i < done && i < total; i++) {
+                Region cell = (Region) bar.getChildren().get(i);
+                Ui.paintBarCell(cell, color);
+            }
         }
         if (dueN > 0 && dueN <= total) {
             // the line marks where the student should be today
             Region cell = (Region) bar.getChildren().get(dueN - 1);
-            cell.setStyle((cell.getStyle() == null ? "" : cell.getStyle()) + "-fx-border-color: transparent " + Theme.ink() + " transparent transparent; -fx-border-width: 0 2 0 0;");
+            JavaStyling.override(cell, (style, palette) -> {
+                var transparent = Color.TRANSPARENT;
+                style.borderColors = new Color[] {transparent, palette.ink(), transparent, transparent};
+                style.borderWidths = new BorderWidths(0, 2, 0, 0);
+            });
         }
         bar.setMinWidth(220);
         bar.setPrefWidth(220);

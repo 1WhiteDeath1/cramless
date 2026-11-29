@@ -66,7 +66,7 @@ com.cramless.model       domain classes: Student, Semester, Course, Topic, Asses
 com.cramless.service     pure fabrications: SyllabusParser, StudyPlanGenerator, PriorityAdvisor (+ PriorityStrategy),
                          GradeForecaster, PaceTracker, ProgressGraphBuilder
 com.cramless.storage     PersistentStorage interface and its SQLite implementation
-com.cramless.ui          JavaFX screens, built in code (no FXML), styled by cramless.css and themes/*.css
+com.cramless.ui          JavaFX screens, built in code (no FXML), styled with JavaFX properties in Java
 com.cramless.util        AppClock, DateRange, ValidationException, PasswordHasher
 ```
 

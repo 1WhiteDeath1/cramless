@@ -3,10 +3,7 @@ package com.cramless.ui;
 import java.util.prefs.Preferences;
 import javafx.scene.Scene;
 
-/**
- * Light and dark themes. The colour tokens live in /themes/light.css and /themes/dark.css; this class
- * remembers the choice and holds the few colours that are painted from code (course lines and dots).
- */
+/** Stores the light/dark preference and selects the current palette. */
 final class Theme {
     private static final Preferences PREFS = Preferences.userRoot().node("cramless");
     private static boolean dark;
@@ -29,15 +26,14 @@ final class Theme {
 
     static String[] courseColors() { return dark ? DARK_COURSES : LIGHT_COURSES; }
 
-    static String ink() { return dark ? "#F2F0EE" : "#1F1D1B"; }
-    static String ink3() { return dark ? "#9A9590" : "#73706B"; }
-    static String line() { return dark ? "#363432" : "#D3D3CF"; }
-    static String surface() { return dark ? "#1B1A19" : "#FFFFFF"; }
+    static ThemeStyles.Palette palette() {
+        return dark ? ThemeStyles.DARK : ThemeStyles.LIGHT;
+    }
 
     static void apply(Scene scene) {
         if (scene == null) return;
-        String tokens = Theme.class.getResource(dark ? "/themes/dark.css" : "/themes/light.css").toExternalForm();
-        scene.getStylesheets().setAll(tokens, Ui.CSS);
+        JavaStyling.install(scene);
+        JavaStyling.refresh(scene);
     }
 
     /** Switches theme, remembers the choice and restyles the scene. */

@@ -93,8 +93,14 @@ final class LoginView {
         });
         VBox body = registerMode ? registerForm() : signInForm();
         VBox sec = Ui.section(registerMode ? "New account" : "Welcome back", tabs, body);
-        sec.lookup(".sec-head").setStyle("-fx-min-height: 56; -fx-pref-height: 56;");
-        ((Label) sec.lookup(".sec-title")).setStyle("-fx-font-size: 15px; -fx-text-fill: c-ink;");
+        JavaStyling.override(sec.lookup(".sec-head"), (style, palette) -> {
+            style.minHeight = 56.0;
+            style.prefHeight = 56.0;
+        });
+        JavaStyling.override(sec.lookup(".sec-title"), (style, palette) -> {
+            style.fontSize = 15.0;
+            style.textFill = palette.ink();
+        });
         formHolder.getChildren().setAll(sec);
     }
 
