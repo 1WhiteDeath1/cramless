@@ -87,7 +87,9 @@ final class CoursesView implements Shell.View {
                 + (c.getSection() == null ? "" : "section " + c.getSection() + ", ") + "week 1 began " + Ui.date(c.getWeek1Date());
         VBox title = new VBox(4, Ui.label(c.getName(), "h2"), Ui.label(sub, "meta"));
         Label sum = Ui.label(Math.round(total * 10) / 10.0 + "%", "t1", "strong");
-        if (Math.abs(total - 100) > 0.01) sum.setStyle("-fx-text-fill: c-coral;");
+        if (Math.abs(total - 100) > 0.01) {
+            JavaStyling.override(sum, (style, palette) -> style.textFill = palette.coral());
+        }
         Node kv = Ui.kv(
                 Ui.kvCell("Topics", Ui.label(String.valueOf(c.getTopics().size()), "t1", "strong")),
                 Ui.kvCell("Assessments", Ui.label(String.valueOf(c.getAssessments().size()), "t1", "strong")),

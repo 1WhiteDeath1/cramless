@@ -22,9 +22,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 
 /** UC-04 Generate Semester Study Plan (generateStudyPlan, enterAvailability), shown as a calendar or a list. */
 final class PlanView implements Shell.View {
@@ -167,7 +169,7 @@ final class PlanView implements Shell.View {
         String color = Ui.courseColor(ctx.student, t.getCourse());
         VBox b = new VBox(2, Ui.label(Ui.time(s.getStartTime()) + ", " + Ui.minutes(s.getPlannedDuration()), "t2"),
                 Ui.wrap(t.getTitle(), "t1"));
-        ((Label) b.getChildren().get(1)).setStyle("-fx-font-size: 12.5px;");
+        JavaStyling.override(b.getChildren().get(1), (style, palette) -> style.fontSize = 12.5);
         if (s.isDone()) b.getChildren().add(Ui.badge("Done", "ok"));
         if (open) {
             Label more = Ui.wrap(t.getCourse().getName() + ". Priority " + Math.round(s.getPriorityScore()) + ". " + s.getReason(), "t2");
@@ -175,7 +177,12 @@ final class PlanView implements Shell.View {
             b.getChildren().add(more);
         }
         b.getStyleClass().add("blk");
-        b.setStyle("-fx-border-color: " + Theme.line() + " " + Theme.line() + " " + Theme.line() + " " + color + "; -fx-border-width: 1 1 1 3;");
+        JavaStyling.override(b, (style, palette) -> {
+            style.borderColors = new Color[] {
+                    palette.line(), palette.line(), palette.line(), Color.web(color)
+            };
+            style.borderWidths = new BorderWidths(1, 1, 1, 3);
+        });
         Ui.clickable(b, () -> { openBlock = open ? null : key; shell.refresh(); });
         return b;
     }

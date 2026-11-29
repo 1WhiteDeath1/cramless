@@ -16,6 +16,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -202,7 +203,7 @@ final class TodayView implements Shell.View {
             }
             VBox list = Ui.rows(rows);
             list.getStyleClass().add("sunk-strip");
-            list.setStyle("-fx-background-color: transparent;");
+            list.setBackground(Background.EMPTY);
             sec.getChildren().add(list);
         }
         return sec;

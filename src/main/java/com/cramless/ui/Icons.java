@@ -72,11 +72,6 @@ final class Icons {
 
     private Icons() {}
 
-    static String hex(Color c) {
-        return String.format("#%02X%02X%02X", (int) Math.round(c.getRed() * 255), (int) Math.round(c.getGreen() * 255),
-                (int) Math.round(c.getBlue() * 255));
-    }
-
     /** An icon of the given size; its stroke colour comes from the "icon" style class unless a paint is given. */
     static Node of(String name, double size) {
         return of(name, size, null);
@@ -91,8 +86,7 @@ final class Icons {
         p.setStrokeLineCap(StrokeLineCap.ROUND);
         p.setStrokeLineJoin(StrokeLineJoin.ROUND);
         p.getStyleClass().add("icon");
-        // an inline style, because the stylesheet's .icon colour would otherwise win over a colour set in code
-        if (paint instanceof Color c) p.setStyle("-fx-stroke: " + hex(c) + ";");
+        if (paint instanceof Color c) JavaStyling.override(p, (style, palette) -> style.stroke = c);
         p.getTransforms().add(new Scale(size / 24.0, size / 24.0, 0, 0));
         StackPane box = new StackPane(new Group(p));
         box.getStyleClass().add("icon-box");

@@ -22,12 +22,17 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 
 /**
@@ -36,7 +41,6 @@ import javafx.util.Duration;
  * so all screens share one look.
  */
 final class Ui {
-    static final String CSS = Ui.class.getResource("/cramless.css").toExternalForm();
     static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
     static final DateTimeFormatter DAY_MONTH = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH);
     static final DateTimeFormatter LONG_DAY = DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.ENGLISH);
@@ -69,7 +73,7 @@ final class Ui {
     static Label num(String text, double size, String... styles) {
         Label l = label(text, "num");
         l.getStyleClass().addAll(styles);
-        l.setStyle("-fx-font-size: " + size + "px;");
+        JavaStyling.override(l, (style, palette) -> style.fontSize = size);
         l.setMinWidth(Region.USE_PREF_SIZE);
         return l;
     }
@@ -233,7 +237,7 @@ final class Ui {
         for (String[] p : pairs) {
             Label value = wrap(p[1], "t1");
             value.setAlignment(Pos.CENTER_RIGHT);
-            value.setStyle("-fx-text-alignment: right;");
+            value.setTextAlignment(TextAlignment.RIGHT);
             HBox r = new HBox(16, label(p[0], "meta"), grow(), value);
             r.setAlignment(Pos.CENTER_LEFT);
             r.getStyleClass().add("dl-row");
@@ -257,7 +261,8 @@ final class Ui {
         Region r = new Region();
         r.setMinSize(8, 8);
         r.setMaxSize(8, 8);
-        r.setStyle("-fx-background-color: " + color + "; -fx-background-radius: 2;");
+        r.setBackground(new Background(new BackgroundFill(
+                Color.web(color), new CornerRadii(2), Insets.EMPTY)));
         return r;
     }
 
@@ -278,8 +283,13 @@ final class Ui {
     /** As {@link #bar} but with each filled cell in its own colour. */
     static HBox colourBar(int cells, int on, String color) {
         HBox h = bar(cells, 0, "ok");
-        for (int i = 0; i < on && i < cells; i++) h.getChildren().get(i).setStyle("-fx-background-color: " + color + ";");
+        for (int i = 0; i < on && i < cells; i++) paintBarCell((Region) h.getChildren().get(i), color);
         return h;
+    }
+
+    static void paintBarCell(Region cell, String color) {
+        var paint = Color.web(color);
+        JavaStyling.override(cell, (style, palette) -> style.background = paint);
     }
 
     /** Segmented control; returns the box, calls onChange with the chosen option. */
@@ -313,8 +323,8 @@ final class Ui {
     static HBox wordmark(double size) {
         Label a = label("CRAM", "wordmark");
         Label b = label("LESS", "wordmark-accent");
-        a.setStyle("-fx-font-size: " + size + "px;");
-        b.setStyle("-fx-font-size: " + size + "px;");
+        JavaStyling.override(a, (style, palette) -> style.fontSize = size);
+        JavaStyling.override(b, (style, palette) -> style.fontSize = size);
         return new HBox(0, a, b);
     }
 
@@ -409,7 +419,7 @@ final class Ui {
     static VBox empty(String title, String text, Node... actions) {
         VBox v = new VBox(6, label(title, "t1", "strong"), wrap(text, "meta"));
         v.setAlignment(Pos.CENTER);
-        ((Label) v.getChildren().get(1)).setStyle("-fx-text-alignment: center;");
+        ((Label) v.getChildren().get(1)).setTextAlignment(TextAlignment.CENTER);
         if (actions.length > 0) {
             HBox a = new HBox(8, actions);
             a.setAlignment(Pos.CENTER);
